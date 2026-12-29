@@ -1,0 +1,26 @@
+# Bolsavê iOS — workflow de validação no Codemagic (Mac na nuvem do Codemagic).
+# Compila SEM assinatura, só para provar que o projeto compila.
+# A assinatura e o envio à App Store entram numa fase seguinte (conta Apple ativa).
+workflows:
+  ios-validation:
+    name: iOS validacao (sem assinatura)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 20
+      xcode: latest
+    scripts:
+      - name: Instalar dependencias
+        script: |
+          npm install
+      - name: Sincronizar o Capacitor
+        script: |
+          npx cap sync ios
+      - name: Compilar sem assinatura
+        script: |
+          xcodebuild build \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
