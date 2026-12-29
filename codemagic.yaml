@@ -35,7 +35,7 @@ workflows:
       xcode: latest
       vars:
         BUNDLE_ID: "app.bolsave"
-        XCODE_WORKSPACE: "ios/App/App.xcodeproj"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
     scripts:
       - name: Instalar dependencias
@@ -52,6 +52,6 @@ workflows:
           xcode-project use-profiles
       - name: Compilar o IPA assinado
         script: |
-          xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
