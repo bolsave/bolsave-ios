@@ -1,0 +1,13 @@
+{
+  "appId": "app.bolsave",
+  "appName": "Bolsavê",
+  "webDir": "www",
+  "server": {
+    "url": "https://bolsave-app-production.up.railway.app/app",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#0E1521"
+  }
+}
